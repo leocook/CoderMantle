@@ -1,0 +1,40 @@
+name: Verify CoderMantle
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run isolated tests
+        env:
+          PYTHONPATH: src
+        run: |
+          python -B -m unittest discover -s tests -v
+          node --check src/codermantle/integrations/pi/worker.mjs
+          node --check src/codermantle/memory/probe.mjs
+      - name: Verify distributable files
+        run: |
+          python -m pip install build
+          python -m build
+          python scripts/check_release.py dist/*.whl dist/*.tar.gz
+          python -m pip install --no-deps dist/*.whl
+          codermantle --version
+          HOME="$(mktemp -d)" codermantle init --dry-run

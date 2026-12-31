@@ -1,0 +1,20 @@
+# Versioned independently of the CoderMantle package.
+[superpowers]
+repo = "obra/superpowers"
+tag = "v7.1.0"
+commit = "522986dabe61efd8bee711a6ffe30df679cf6195"
+
+[matt]
+repo = "mattpocock/skills"
+tag = "v1.3.2"
+commit = "d1478fcb140db0b93c0c8df17bcfd311844749d0"
+
+[memory]
+repo = "obra/episodic-memory"
+tag = "v1.6.0"
+# This compatibility revision postdates the upstream tag of the same version.
+commit = "7e06519357777badd7a115d2014a7ef845904310"
+
+[fallback]
+tag = "v6.3.0"
+commit = "b36e0829c6d0140e93cfef2ca599b1b07d4a7797"
